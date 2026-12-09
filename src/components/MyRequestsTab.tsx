@@ -41,7 +41,7 @@ export function MyRequestsTab() {
     <section aria-labelledby="my-requests-heading">
       <h2
         id="my-requests-heading"
-        className="text-lg font-semibold text-stone-900"
+        className="text-base font-semibold tracking-tight text-[#14171a]"
       >
         My Borrow Requests
       </h2>
@@ -52,7 +52,7 @@ export function MyRequestsTab() {
           className={`mt-4 rounded-lg border px-4 py-2.5 text-sm ${
             feedback.kind === "error"
               ? "border-rose-200 bg-rose-50 text-rose-800"
-              : "border-emerald-200 bg-emerald-50 text-emerald-900"
+              : "border-emerald-200 bg-[#ebf6f2] text-[#0b533f]"
           }`}
         >
           {feedback.text}
@@ -60,56 +60,60 @@ export function MyRequestsTab() {
       )}
 
       {requests === undefined || requests === null ? (
-        <p role="status" className="mt-6 text-sm text-stone-500">
+        <p role="status" className="mt-6 text-sm text-[#525866]">
           Loading your requests...
         </p>
       ) : requests.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center">
-          <p className="text-sm font-medium text-stone-700">
+        <div className="mt-5 rounded-xl border border-dashed border-[#cfd3cd] bg-white px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[#14171a]">
             No borrow requests yet.
           </p>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-[#525866]">
             Browse Community Tools to request an item.
           </p>
         </div>
       ) : (
-        <div className="mt-6 space-y-3">
+        <div className="mt-5 space-y-3">
           {requests.map((loan) => {
             const isBusy = busyLoanId === loan._id;
             const isConfirming = confirmCancelId === loan._id;
             return (
               <article
                 key={loan._id}
-                className="rounded-xl border border-stone-200 bg-white p-5 shadow-2xs"
+                className="rounded-xl border border-[#e2e4e0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.04)]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-semibold text-stone-900">
+                      <h3 className="text-base font-semibold tracking-tight text-[#14171a]">
                         {loan.toolName}
                       </h3>
-                      <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-700">
+                      <span className="rounded-md border border-[#e2e4e0] bg-[#f6f6f3] px-2 py-0.5 text-xs font-medium text-[#525866]">
                         {CATEGORY_LABELS[loan.toolCategory]}
                       </span>
                       {loan.toolStatus === "archived" && (
-                        <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs text-stone-700">
+                        <span className="rounded-md bg-[#efefe9] px-2 py-0.5 text-xs text-[#525866]">
                           Listing archived
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-stone-600">
-                      Dates: <strong>{loan.startDate}</strong> →{" "}
-                      <strong>{loan.endDate}</strong> · Lender:{" "}
-                      <strong>{loan.lenderName}</strong>
+                    <p className="mt-1.5 text-xs text-[#525866]">
+                      <span className="font-mono tabular-nums font-medium text-[#14171a]">
+                        {loan.startDate} → {loan.endDate}
+                      </span>{" "}
+                      · Lender:{" "}
+                      <strong className="font-semibold text-[#14171a]">
+                        {loan.lenderName}
+                      </strong>
                       {loan.lenderIsTrusted && (
-                        <span className="ml-1.5 inline-flex items-center gap-0.5 text-emerald-700 font-medium">
+                        <span className="ml-1.5 inline-flex items-center gap-0.5 font-medium text-[#0f6b52]">
                           <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                           Trusted
                         </span>
                       )}
                     </p>
                     {loan.note && (
-                      <p className="mt-1.5 text-xs text-stone-500">
+                      <p className="mt-1.5 text-xs text-[#525866]">
                         Note: {loan.note}
                       </p>
                     )}
@@ -117,11 +121,11 @@ export function MyRequestsTab() {
 
                   <div className="flex items-center gap-2">
                     {loan.isOverdue && (
-                      <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
+                      <span className="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
                         Overdue
                       </span>
                     )}
-                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-800">
+                    <span className="rounded-md border border-[#e2e4e0] bg-[#f6f6f3] px-2.5 py-0.5 text-xs font-medium text-[#14171a]">
                       {LOAN_STATUS_LABELS[loan.status]}
                     </span>
                     {loan.status === "pending" &&
@@ -139,7 +143,7 @@ export function MyRequestsTab() {
                             type="button"
                             disabled={isBusy}
                             onClick={() => setConfirmCancelId(null)}
-                            className="rounded-lg border border-stone-200 px-2.5 py-1 text-xs text-stone-600 hover:bg-stone-100 cursor-pointer"
+                            className="rounded-lg border border-[#e2e4e0] px-2.5 py-1 text-xs text-[#525866] hover:bg-[#f6f6f3] cursor-pointer"
                           >
                             Keep
                           </button>
@@ -149,7 +153,7 @@ export function MyRequestsTab() {
                           type="button"
                           disabled={busyLoanId !== null}
                           onClick={() => setConfirmCancelId(loan._id)}
-                          className="rounded-lg border border-stone-200 px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-50 cursor-pointer"
+                          className="rounded-lg border border-[#e2e4e0] px-3 py-1 text-xs font-medium text-[#525866] hover:bg-[#f6f6f3] hover:text-[#14171a] disabled:opacity-50 cursor-pointer"
                         >
                           Cancel
                         </button>
