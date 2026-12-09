@@ -126,7 +126,9 @@ npm run dev
 
 ---
 
-## 5. Verification & Test Suite
+## 5. Verification, CI & Test Suite
+
+GitHub Actions (`.github/workflows/ci.yml`) automatically runs strict typechecking, secret-hygiene scanning, all **41 Vitest tests** (pure crypto/domain rules, `convex-test` RBAC/data-minimization/HMAC/nonce-replay/idempotency tests, and React UI tests), and a full production Next.js build on every push.
 
 ```bash
 # TypeScript strict typecheck
