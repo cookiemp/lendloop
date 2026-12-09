@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Next.js
+# Next.js & Vercel
 .next/
+.vercel/
 out/
 *.tsbuildinfo
 
@@ -22,3 +23,6 @@ LEANLOOP_GUIDE.md
 .DS_Store
 Thumbs.db
 *.log
+
+.vercel
+.env*
