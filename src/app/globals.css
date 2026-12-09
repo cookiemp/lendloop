@@ -2,19 +2,18 @@
 
 @theme inline {
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
-    --surface-canvas: #f6f6f3;
+    --surface-canvas: #f7f7f5;
+    --surface-dark: #14191c;
     --surface-card: #ffffff;
-    --surface-subtle: #efefe9;
-    --ink-primary: #14171a;
-    --ink-secondary: #525866;
-    --accent: #0f6b52;
-    --accent-hover: #0b533f;
-    --border-hairline: #e2e4e0;
+    --ink-primary: #14191c;
+    --ink-secondary: #525a60;
+    --accent-brass: #d4a853;
+    --accent-emerald: #0f6b52;
+    --border-hairline: #e4e5e1;
   }
 
   html {
@@ -27,12 +26,12 @@
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    caret-color: var(--accent);
+    caret-color: var(--accent-emerald);
   }
 
   ::selection {
-    background-color: #d1fae5;
-    color: #064e3b;
+    background-color: #d4a853;
+    color: #14191c;
   }
 
   a,
@@ -41,7 +40,7 @@
   select,
   textarea {
     &:focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--accent-brass);
       outline-offset: 2px;
     }
   }
@@ -49,4 +48,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

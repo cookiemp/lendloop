@@ -15,14 +15,14 @@ function PublicPageWrapper({ authLoading }: { authLoading: boolean }) {
 
 function SessionMismatchBanner() {
   return (
-    <div className="min-h-screen bg-[#f6f6f3]">
-      <header className="border-b border-[#e2e4e0] bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
+    <div className="min-h-screen bg-[#f7f7f5]">
+      <header className="bg-[#14191c] text-white">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f6b52] text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#d4a853] text-[#111619]">
               <Wrench className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span className="text-base font-bold tracking-tight text-[#14171a]">
+            </span>
+            <span className="text-base font-bold tracking-[-0.02em]">
               LendLoop
             </span>
           </div>
@@ -51,23 +51,23 @@ function AuthenticatedShell() {
   const { status, retry } = useUserSync();
 
   return (
-    <div className="min-h-screen bg-[#f6f6f3] text-[#14171a]">
-      <header className="sticky top-0 z-20 border-b border-[#e2e4e0] bg-white/95 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
+    <div className="min-h-screen bg-[#f7f7f5] text-[#14191c]">
+      <header className="sticky top-0 z-20 bg-[#14191c] text-white shadow-xs">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0f6b52] text-white shadow-xs">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#d4a853] text-[#111619]">
               <Wrench className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span className="text-base font-bold tracking-tight text-[#14171a]">
+            </span>
+            <span className="text-base font-bold tracking-[-0.02em]">
               LendLoop
             </span>
           </div>
           <div className="flex items-center gap-3">
             {me && (
               <div className="flex items-center gap-2 text-sm">
-                <span className="font-medium text-[#14171a]">{me.name}</span>
+                <span className="font-medium text-[#e3e8eb]">{me.name}</span>
                 {me.role === "admin" && (
-                  <span className="rounded-md bg-[#14171a] px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="rounded bg-[#d4a853] px-2 py-0.5 text-xs font-semibold text-[#111619]">
                     Admin
                   </span>
                 )}
@@ -78,19 +78,15 @@ function AuthenticatedShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 py-8">
+      <main className="mx-auto max-w-6xl px-6 py-8 sm:px-10">
         {me === undefined ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className="space-y-4"
-          >
+          <div role="status" aria-live="polite" className="space-y-4">
             <span className="sr-only">Loading your workspace...</span>
-            <div className="h-7 w-52 animate-pulse rounded-md bg-[#e2e4e0]" />
-            <div className="h-10 w-full animate-pulse rounded-lg bg-[#e2e4e0]/70" />
+            <div className="h-7 w-52 animate-pulse rounded bg-[#e4e5e1]" />
+            <div className="h-10 w-full animate-pulse rounded bg-[#e4e5e1]/70" />
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="h-44 animate-pulse rounded-xl bg-white border border-[#e2e4e0]" />
-              <div className="h-44 animate-pulse rounded-xl bg-white border border-[#e2e4e0]" />
+              <div className="h-44 animate-pulse rounded-xl border border-[#e4e5e1] bg-white" />
+              <div className="h-44 animate-pulse rounded-xl border border-[#e4e5e1] bg-white" />
             </div>
           </div>
         ) : me === null ? (
@@ -99,16 +95,16 @@ function AuthenticatedShell() {
               role="alert"
               className="max-w-md rounded-xl border border-rose-200 bg-white p-5 text-sm shadow-xs"
             >
-              <h1 className="font-semibold text-[#14171a]">
+              <h1 className="font-semibold text-[#14191c]">
                 Could not initialize your account
               </h1>
-              <p className="mt-1 text-[#525866]">
+              <p className="mt-1 text-[#525a60]">
                 Please retry syncing your profile with LendLoop.
               </p>
               <button
                 type="button"
                 onClick={retry}
-                className="mt-3 rounded-lg bg-[#0f6b52] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#0b533f] cursor-pointer"
+                className="mt-3 rounded-lg bg-[#14191c] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#273036] cursor-pointer"
               >
                 Retry sync
               </button>
@@ -117,7 +113,7 @@ function AuthenticatedShell() {
             <p
               role="status"
               aria-live="polite"
-              className="text-sm text-[#525866]"
+              className="text-sm text-[#525a60]"
             >
               Syncing your account...
             </p>

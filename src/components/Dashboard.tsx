@@ -35,16 +35,16 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
     <div className="space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#14171a]">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#14191c]">
             LendLoop Workspace
           </h1>
-          <p className="mt-1 text-sm text-[#525866]">
+          <p className="mt-1 text-sm text-[#525a60]">
             Borrow what you need. Lend what you don&apos;t.
           </p>
         </div>
         {me.isTrustedLender && (
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-[#ebf6f2] px-3 py-1.5 text-xs font-semibold text-[#0b533f]">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f6b52]">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Trusted Lender
           </span>
         )}
@@ -52,7 +52,7 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
 
       <nav
         aria-label="Workspace views"
-        className="flex flex-wrap gap-6 border-b border-[#e2e4e0]"
+        className="flex flex-wrap gap-6 border-b border-[#d8dbd6]"
       >
         {tabs.map((tab) => {
           const isCurrent = effectiveTab === tab.key;
@@ -64,15 +64,15 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
               onClick={() => setActiveTab(tab.key)}
               className={`relative pb-3 text-sm font-medium transition-colors duration-150 cursor-pointer ${
                 isCurrent
-                  ? "text-[#14171a]"
-                  : "text-[#525866] hover:text-[#14171a]"
+                  ? "text-[#14191c]"
+                  : "text-[#525a60] hover:text-[#14191c]"
               }`}
             >
               {tab.label}
               {isCurrent && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#0f6b52]"
+                  className="absolute inset-x-0 -bottom-px h-0.5 bg-[#0f6b52]"
                 />
               )}
             </button>
