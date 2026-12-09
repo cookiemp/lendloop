@@ -1,0 +1,41 @@
+{
+  "name": "LendLoop — 03 Error Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 260]
+    },
+    {
+      "parameters": {
+        "jsCode": "const err = $input.first()?.json || {};\nconst rawMsg = String(err.execution?.error?.message || 'Unknown workflow error');\nconst sanitizedMsg = rawMsg\n  .replace(/https?:\\/\\/\\S+/gi, '[redacted-url]')\n  .replace(/sha256=[0-9a-f]{16,}/gi, 'sha256=[redacted]')\n  .replace(/Bearer\\s+\\S+/gi, 'Bearer [redacted]')\n  .replace(/\\s+/g, ' ')\n  .trim()\n  .slice(0, 200);\n\nconst alert = {\n  severity: 'error',\n  service: 'lendloop-n8n',\n  workflowName: err.workflow?.name || 'unknown-workflow',\n  workflowId: err.workflow?.id || 'unknown',\n  executionId: err.execution?.id || 'unknown',\n  lastNodeExecuted: err.execution?.lastNodeExecuted || 'unknown',\n  errorMessage: sanitizedMsg,\n  occurredAtUtc: new Date().toISOString(),\n};\n\nconsole.error('[LendLoop Workflow Error]', JSON.stringify(alert));\n\nreturn [{ json: alert }];"
+      },
+      "id": "format-error-alert",
+      "name": "Format & Log Non-PII Error Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [500, 260]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format & Log Non-PII Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "active": false
+}

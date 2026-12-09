@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.render
+.env.*.local
+
+# Convex local state
+.convex/
+
+# Reference guide (keep private, do not push)
+LEANLOOP_GUIDE.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
