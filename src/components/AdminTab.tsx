@@ -5,7 +5,11 @@ import { ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
-import { CATEGORY_LABELS, LOAN_STATUS_LABELS } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  formatErrorMessage,
+  LOAN_STATUS_LABELS,
+} from "@/lib/format";
 import { AutomationActivityList } from "./AutomationActivityList";
 
 export function AdminTab() {
@@ -35,7 +39,7 @@ export function AdminTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Failed to update user",
+        text: formatErrorMessage(err, "Failed to update user"),
       });
     } finally {
       setBusyUserId(null);
@@ -51,7 +55,7 @@ export function AdminTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Failed to update loan",
+        text: formatErrorMessage(err, "Failed to update loan"),
       });
     } finally {
       setBusyLoanId(null);

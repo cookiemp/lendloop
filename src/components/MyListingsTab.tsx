@@ -11,7 +11,11 @@ import {
   type ToolCategory,
   type ToolCondition,
 } from "@convex/lib/loanRules";
-import { CATEGORY_LABELS, CONDITION_LABELS } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  CONDITION_LABELS,
+  formatErrorMessage,
+} from "@/lib/format";
 
 export function MyListingsTab() {
   const myTools = useQuery(api.tools.listMine, {});
@@ -89,7 +93,7 @@ export function MyListingsTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Could not save tool",
+        text: formatErrorMessage(err, "Could not save tool"),
       });
     } finally {
       setSaving(false);
@@ -109,7 +113,7 @@ export function MyListingsTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Could not remove tool",
+        text: formatErrorMessage(err, "Could not remove tool"),
       });
     } finally {
       setBusyRemoveId(null);

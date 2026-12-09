@@ -4,7 +4,11 @@ import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
-import { CATEGORY_LABELS, LOAN_STATUS_LABELS } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  formatErrorMessage,
+  LOAN_STATUS_LABELS,
+} from "@/lib/format";
 import { AutomationActivityList } from "./AutomationActivityList";
 
 export function IncomingRequestsTab() {
@@ -32,7 +36,7 @@ export function IncomingRequestsTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Action failed",
+        text: formatErrorMessage(err, "Action failed"),
       });
     } finally {
       setBusyLoanId(null);
@@ -48,8 +52,7 @@ export function IncomingRequestsTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text:
-          err instanceof Error ? err.message : "Could not mark loan returned",
+        text: formatErrorMessage(err, "Could not mark loan returned"),
       });
     } finally {
       setBusyLoanId(null);

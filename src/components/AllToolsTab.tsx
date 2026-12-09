@@ -10,7 +10,11 @@ import {
   TOOL_CATEGORIES,
   type ToolCategory,
 } from "@convex/lib/loanRules";
-import { CATEGORY_LABELS, CONDITION_LABELS } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  CONDITION_LABELS,
+  formatErrorMessage,
+} from "@/lib/format";
 
 interface AllToolsTabProps {
   isAdmin: boolean;
@@ -77,7 +81,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Could not submit request",
+        text: formatErrorMessage(err, "Could not submit request"),
       });
     } finally {
       setSubmitting(false);
@@ -97,7 +101,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Failed to remove tool",
+        text: formatErrorMessage(err, "Failed to remove tool"),
       });
     } finally {
       setBusyRemoveId(null);

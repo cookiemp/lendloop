@@ -5,7 +5,11 @@ import { ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
-import { CATEGORY_LABELS, LOAN_STATUS_LABELS } from "@/lib/format";
+import {
+  CATEGORY_LABELS,
+  formatErrorMessage,
+  LOAN_STATUS_LABELS,
+} from "@/lib/format";
 import { AutomationActivityList } from "./AutomationActivityList";
 
 export function MyRequestsTab() {
@@ -30,7 +34,7 @@ export function MyRequestsTab() {
     } catch (err) {
       setFeedback({
         kind: "error",
-        text: err instanceof Error ? err.message : "Could not cancel request",
+        text: formatErrorMessage(err, "Could not cancel request"),
       });
     } finally {
       setBusyLoanId(null);

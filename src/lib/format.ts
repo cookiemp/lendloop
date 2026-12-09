@@ -41,3 +41,26 @@ export function formatRelativeTime(timestampMs: number, nowMs: number = Date.now
   const diffDays = Math.floor(diffHours / 24);
   return `${diffDays} ${diffDays === 1 ? "day" : "days"} ago`;
 }
+
+/**
+ * Strips Convex client/server stack framing so users see clean, actionable messages
+ * instead of internal handler file paths or request IDs.
+ */
+export function formatErrorMessage(err: unknown, fallback: string): string {
+  if (!(err instanceof Error) || !err.message) return fallback;
+  let msg = err.message;
+  const uncaughtIdx = msg.indexOf("Uncaught Error:");
+  if (uncaughtIdx !== -1) {
+    msg = msg.slice(uncaughtIdx + "Uncaught Error:".length);
+  }
+  const handlerIdx = msg.indexOf(" at handler ");
+  if (handlerIdx !== -1) {
+    msg = msg.slice(0, handlerIdx);
+  }
+  const calledByIdx = msg.indexOf(" Called by client");
+  if (calledByIdx !== -1) {
+    msg = msg.slice(0, calledByIdx);
+  }
+  msg = msg.trim();
+  return msg.length > 0 ? msg : fallback;
+}
