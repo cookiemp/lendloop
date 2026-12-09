@@ -127,3 +127,37 @@ export const notifyRequestEvent = internalAction({
     };
   },
 });
+
+/**
+ * Optional keep-alive ping for self-hosted free-tier n8n instances (e.g. Render Free).
+ * No-op unless N8N_HEALTHCHECK_URL is configured in Convex environment variables.
+ */
+export const keepN8nWarm = internalAction({
+  args: {},
+  handler: async () => {
+    const rawUrl = process.env.N8N_HEALTHCHECK_URL?.trim();
+    if (!rawUrl) {
+      return { ok: false, skipped: true, reason: "healthcheck_url_unset" };
+    }
+
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(rawUrl);
+      if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+        return { ok: false, skipped: true, reason: "invalid_protocol" };
+      }
+    } catch {
+      return { ok: false, skipped: true, reason: "invalid_url" };
+    }
+
+    try {
+      const res = await fetch(parsedUrl.toString(), {
+        method: "GET",
+        signal: AbortSignal.timeout(10_000),
+      });
+      return { ok: res.ok, skipped: false, status: res.status };
+    } catch {
+      return { ok: false, skipped: false, reason: "network_error" };
+    }
+  },
+});
