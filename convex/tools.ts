@@ -75,7 +75,7 @@ export const listAuthenticated = query({
 
     const results = await Promise.all(
       filtered.map(async (tool) => {
-        const [owner, approvedLoans] = await Promise.all([
+        const [owner, approvedLoans, pendingLoans] = await Promise.all([
           ctx.db.get(tool.ownerId),
           ctx.db
             .query("loans")
@@ -83,7 +83,15 @@ export const listAuthenticated = query({
               q.eq("toolId", tool._id).eq("status", "approved"),
             )
             .collect(),
+          ctx.db
+            .query("loans")
+            .withIndex("by_toolId_status", (q) =>
+              q.eq("toolId", tool._id).eq("status", "pending"),
+            )
+            .collect(),
         ]);
+
+        const myPending = pendingLoans.find((l) => l.borrowerId === user._id);
 
         return {
           _id: tool._id,
@@ -98,6 +106,9 @@ export const listAuthenticated = query({
             loans: approvedLoans,
             todayUtc,
           }),
+          myPendingLoan: myPending
+            ? { startDate: myPending.startDate, endDate: myPending.endDate }
+            : null,
           bookedRanges: approvedLoans.map((l) => ({
             startDate: l.startDate,
             endDate: l.endDate,

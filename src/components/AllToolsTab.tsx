@@ -298,6 +298,16 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                     <span className="text-xs font-medium text-[#8a9099]">
                       Your listing
                     </span>
+                  ) : tool.myPendingLoan ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 font-medium text-amber-900">
+                        Request pending
+                      </span>
+                      <span className="font-mono tabular-nums text-[#525866]">
+                        {tool.myPendingLoan.startDate} →{" "}
+                        {tool.myPendingLoan.endDate}
+                      </span>
+                    </div>
                   ) : !isFormOpen ? (
                     <button
                       type="button"

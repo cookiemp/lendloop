@@ -30,6 +30,7 @@ beforeEach(() => {
       ownerIsTrusted: true,
       isOwnTool: false,
       isBorrowedToday: false,
+      myPendingLoan: null,
       bookedRanges: [],
       createdAt: 1000,
     },
@@ -83,5 +84,31 @@ describe("AllToolsTab", () => {
     await waitFor(() => {
       expect(mockAdminRemove).toHaveBeenCalledWith({ toolId: "tool_1" });
     });
+  });
+
+  it("shows Request pending indicator and hides borrow button when requester has a pending loan", () => {
+    mockUseQuery.mockReturnValue([
+      {
+        _id: "tool_1",
+        name: "Cordless Drill",
+        category: "power_tools",
+        condition: "good",
+        description: "18V drill",
+        ownerName: "Alice",
+        ownerIsTrusted: true,
+        isOwnTool: false,
+        isBorrowedToday: false,
+        myPendingLoan: { startDate: "2026-12-09", endDate: "2026-12-10" },
+        bookedRanges: [],
+        createdAt: 1000,
+      },
+    ]);
+
+    render(<AllToolsTab isAdmin={false} />);
+    expect(screen.getByText("Request pending")).toBeInTheDocument();
+    expect(screen.getByText(/2026-12-09 → 2026-12-10/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Request to borrow" }),
+    ).not.toBeInTheDocument();
   });
 });
