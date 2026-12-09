@@ -106,13 +106,26 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
 
   if (!convex || !clerkPublishableKey) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="max-w-md rounded-xl border border-rose-200 bg-rose-50 p-6 text-sm text-rose-900">
-          <p className="font-semibold">Configuration Required</p>
-          <p className="mt-1 text-rose-700">
-            Configure valid <code>NEXT_PUBLIC_CONVEX_URL</code> and{" "}
-            <code>NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> values in{" "}
-            <code>.env.local</code> and restart the app.
+      <div className="flex min-h-screen items-center justify-center p-6 text-[#f5f6f8]">
+        <div
+          role="alert"
+          className="panel-elevated max-w-md rounded-xl border border-rose-500/30 bg-[#111317] p-6 text-sm text-rose-200"
+        >
+          <p className="font-semibold text-rose-100">Configuration Required</p>
+          <p className="mt-1.5 leading-relaxed text-rose-200/85">
+            Configure valid{" "}
+            <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs">
+              NEXT_PUBLIC_CONVEX_URL
+            </code>{" "}
+            and{" "}
+            <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs">
+              NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+            </code>{" "}
+            values in{" "}
+            <code className="rounded bg-black/30 px-1.5 py-0.5 font-mono text-xs">
+              .env.local
+            </code>{" "}
+            and restart the app.
           </p>
         </div>
       </div>
@@ -120,7 +133,34 @@ export function ConvexClientProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <ClerkProvider publishableKey={clerkPublishableKey}>
+    <ClerkProvider
+      publishableKey={clerkPublishableKey}
+      appearance={{
+        variables: {
+          colorBackground: "#111317",
+          colorInput: "#0b0c0e",
+          colorForeground: "#f5f6f8",
+          colorMutedForeground: "#9ca3af",
+          colorInputForeground: "#f5f6f8",
+          colorPrimary: "#22c55e",
+          colorPrimaryForeground: "#03150a",
+          colorNeutral: "#f5f6f8",
+          borderRadius: "0.75rem",
+        },
+        elements: {
+          card: "bg-[#111317] border border-white/[0.12] shadow-2xl",
+          cardBox: "shadow-2xl",
+          navbar: "bg-[#0d0f13] border-r border-white/[0.08]",
+          scrollBox: "bg-[#111317]",
+          pageScrollBox: "p-6",
+          userButtonPopoverCard:
+            "bg-[#111317] border border-white/[0.12] shadow-2xl",
+          userButtonPopoverActionButtonText: "text-[#f5f6f8]",
+          userButtonPopoverActionButtonIcon: "text-[#9ca3af]",
+          userButtonPopoverFooter: "hidden",
+        },
+      }}
+    >
       <ConvexProviderWithClerk client={convex} useAuth={useAuth}>
         <EnsureUserSync>{children}</EnsureUserSync>
       </ConvexProviderWithClerk>

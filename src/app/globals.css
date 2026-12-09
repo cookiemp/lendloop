@@ -2,27 +2,44 @@
 
 @theme inline {
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   :root {
-    --surface-canvas: #f7f7f5;
-    --surface-dark: #14191c;
-    --surface-card: #ffffff;
-    --ink-primary: #14191c;
-    --ink-secondary: #525a60;
-    --accent-brass: #d4a853;
-    --accent-emerald: #0f6b52;
-    --border-hairline: #e4e5e1;
+    --bg-obsidian: #090a0c;
+    --surface-1: #111317;
+    --surface-2: #171a20;
+    --surface-3: #1e222a;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --ink-primary: #f5f6f8;
+    --ink-secondary: #9ca3af;
+    --ink-muted: #8b93a2;
+    --accent-emerald: #22c55e;
+    --accent-emerald-hi: #4ade80;
   }
 
   html {
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
-    background-color: var(--surface-canvas);
+    background-color: var(--bg-obsidian);
+    background-image: radial-gradient(
+      80% 45% at 50% -10%,
+      rgba(34, 197, 94, 0.075),
+      transparent 65%
+    );
+    background-repeat: no-repeat;
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -30,8 +47,13 @@
   }
 
   ::selection {
-    background-color: #d4a853;
-    color: #14191c;
+    background-color: rgba(34, 197, 94, 0.28);
+    color: #f5f6f8;
+  }
+
+  select option {
+    background-color: #111317;
+    color: #f5f6f8;
   }
 
   a,
@@ -40,7 +62,7 @@
   select,
   textarea {
     &:focus-visible {
-      outline: 2px solid var(--accent-brass);
+      outline: 2px solid var(--accent-emerald);
       outline-offset: 2px;
     }
   }
@@ -48,6 +70,28 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.surface-bevel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel-elevated {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* Tighten Clerk Manage Account modal so it hugs content instead of leaving a tall empty void */
+.cl-userProfile-root .cl-cardBox {
+  height: auto !important;
+  min-height: 360px !important;
+  max-height: min(520px, 85vh) !important;
+}
+
+.cl-userProfile-root .cl-navbar {
+  flex-basis: 13.5rem !important;
+  padding: 1.25rem 0.875rem !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

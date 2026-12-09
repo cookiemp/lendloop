@@ -22,38 +22,38 @@ export function AutomationActivityList({
   if (events.length === 0) return null;
 
   return (
-    <div className="mt-4 border-t border-[#efefe9] pt-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#525866]">
-        <Bell className="h-3 w-3 text-[#0f6b52]" aria-hidden="true" />
+    <div className="mt-4 border-t border-white/[0.08] pt-3.5">
+      <div className="flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#8b93a2]">
+        <Bell className="h-3 w-3 text-[#22c55e]" aria-hidden="true" />
         <span>Recent Automation Activity</span>
       </div>
-      <ul className="mt-2 space-y-1.5">
+      <ul className="mt-2.5 space-y-1.5">
         {events.map((event) => (
           <li
             key={event._id}
-            className="flex items-center justify-between gap-3 text-xs text-[#14171a]"
+            className="flex items-center justify-between gap-3 text-xs text-[#e5e7eb]"
           >
-            <span className="flex items-center gap-2 min-w-0">
+            <span className="flex min-w-0 items-center gap-2">
               {event.status === "failed" ? (
                 <AlertTriangle
-                  className="h-3.5 w-3.5 shrink-0 text-rose-600"
+                  className="h-3.5 w-3.5 shrink-0 text-rose-400"
                   aria-hidden="true"
                 />
               ) : event.status === "skipped" ? (
                 <MinusCircle
-                  className="h-3.5 w-3.5 shrink-0 text-[#8a9099]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#8b93a2]"
                   aria-hidden="true"
                 />
               ) : (
                 <CheckCircle2
-                  className="h-3.5 w-3.5 shrink-0 text-[#0f6b52]"
+                  className="h-3.5 w-3.5 shrink-0 text-[#22c55e]"
                   aria-hidden="true"
                 />
               )}
               <span className="sr-only">{event.status}: </span>
               <span className="truncate">{event.summary}</span>
             </span>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#525866]">
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#8b93a2]">
               {formatRelativeTime(event.createdAt)}
             </span>
           </li>

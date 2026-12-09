@@ -8,21 +8,22 @@ export default function AppError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-stone-50 p-6">
+    <div className="flex min-h-screen items-center justify-center p-6 text-[#f5f6f8]">
       <div
         role="alert"
-        className="max-w-md rounded-xl border border-rose-200 bg-white p-6 shadow-xs"
+        className="panel-elevated max-w-md rounded-xl border border-rose-500/30 bg-[#111317] p-6"
       >
-        <h1 className="text-base font-semibold text-stone-900">
+        <h1 className="text-base font-semibold text-[#f5f6f8]">
           Something went wrong
         </h1>
-        <p className="mt-2 text-sm text-stone-600">
-          {error.message || "An unexpected error occurred while loading LendLoop."}
+        <p className="mt-2 text-sm text-[#9ca3af]">
+          {error.message ||
+            "An unexpected error occurred while loading LendLoop."}
         </p>
         <button
           type="button"
           onClick={reset}
-          className="mt-4 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-800 cursor-pointer"
+          className="mt-4 rounded-lg bg-[#22c55e] px-4 py-2 text-sm font-semibold text-[#03150a] transition hover:brightness-105 cursor-pointer"
         >
           Try again
         </button>

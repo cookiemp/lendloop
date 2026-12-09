@@ -15,6 +15,7 @@ import {
   CONDITION_LABELS,
   formatErrorMessage,
 } from "@/lib/format";
+import { CategoryIcon } from "./LendLoopMark";
 
 interface AllToolsTabProps {
   isAdmin: boolean;
@@ -113,7 +114,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2
           id="all-tools-heading"
-          className="text-base font-semibold tracking-tight text-[#14171a]"
+          className="text-base font-semibold tracking-[-0.015em] text-[#f5f6f8]"
         >
           Community Tools
         </h2>
@@ -126,10 +127,10 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
             type="button"
             aria-pressed={selectedCategory === "all"}
             onClick={() => setSelectedCategory("all")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition duration-150 cursor-pointer ${
+            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition duration-150 cursor-pointer ${
               selectedCategory === "all"
-                ? "bg-[#0f6b52] text-white shadow-2xs"
-                : "border border-[#e2e4e0] bg-white text-[#525866] hover:border-[#cfd3cd] hover:text-[#14171a]"
+                ? "surface-bevel border-[#22c55e]/35 bg-[#22c55e]/15 text-[#4ade80]"
+                : "border-white/[0.08] bg-[#111317] text-[#9ca3af] hover:border-white/[0.16] hover:text-[#f5f6f8]"
             }`}
           >
             All
@@ -140,10 +141,10 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
               type="button"
               aria-pressed={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition duration-150 cursor-pointer ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition duration-150 cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#0f6b52] text-white shadow-2xs"
-                  : "border border-[#e2e4e0] bg-white text-[#525866] hover:border-[#cfd3cd] hover:text-[#14171a]"
+                  ? "surface-bevel border-[#22c55e]/35 bg-[#22c55e]/15 text-[#4ade80]"
+                  : "border-white/[0.08] bg-[#111317] text-[#9ca3af] hover:border-white/[0.16] hover:text-[#f5f6f8]"
               }`}
             >
               {CATEGORY_LABELS[cat]}
@@ -157,8 +158,8 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
           role={feedback.kind === "error" ? "alert" : "status"}
           className={`mt-4 rounded-lg border px-4 py-2.5 text-sm ${
             feedback.kind === "error"
-              ? "border-rose-200 bg-rose-50 text-rose-800"
-              : "border-emerald-200 bg-[#ebf6f2] text-[#0b533f]"
+              ? "border-rose-500/30 bg-rose-500/10 text-rose-200"
+              : "border-[#22c55e]/30 bg-[#22c55e]/12 text-[#4ade80]"
           }`}
         >
           {feedback.text}
@@ -172,16 +173,16 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
             <div
               key={n}
               aria-hidden="true"
-              className="h-44 animate-pulse rounded-xl border border-[#e2e4e0] bg-white"
+              className="h-44 animate-pulse rounded-xl border border-white/[0.08] bg-[#111317]"
             />
           ))}
         </div>
       ) : tools.length === 0 ? (
-        <div className="mt-6 rounded-xl border border-dashed border-[#cfd3cd] bg-white px-6 py-12 text-center">
-          <p className="text-sm font-semibold text-[#14171a]">
+        <div className="mt-6 rounded-xl border border-dashed border-white/[0.12] bg-[#111317] px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-[#f5f6f8]">
             No tools match this filter.
           </p>
-          <p className="mt-1 text-xs text-[#525866]">
+          <p className="mt-1 text-xs text-[#9ca3af]">
             Try selecting another category or list one of your own tools.
           </p>
         </div>
@@ -194,44 +195,60 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
             return (
               <article
                 key={tool._id}
-                className="flex flex-col justify-between rounded-xl border border-[#e2e4e0] bg-white p-5 shadow-[0_1px_2px_rgba(20,23,26,0.04)] transition-colors duration-150 hover:border-[#cfd3cd]"
+                className="surface-bevel flex flex-col justify-between rounded-xl border border-white/[0.09] bg-[#111317] p-5 transition-colors duration-150 hover:border-white/[0.16]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-base font-semibold tracking-tight text-[#14171a]">
-                        {tool.name}
-                      </h3>
-                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                        <span className="rounded-md border border-[#e2e4e0] bg-[#f6f6f3] px-2 py-0.5 font-medium text-[#525866]">
-                          {CATEGORY_LABELS[tool.category]}
-                        </span>
-                        <span className="rounded-md bg-[#f6f6f3] px-2 py-0.5 text-[#525866]">
-                          {CONDITION_LABELS[tool.condition]}
-                        </span>
-                        <span
-                          className={`rounded-md px-2 py-0.5 font-medium ${
-                            tool.isBorrowedToday
-                              ? "bg-amber-50 text-amber-800 border border-amber-200"
-                              : "bg-[#ebf6f2] text-[#0b533f] border border-emerald-200"
-                          }`}
-                        >
-                          {tool.isBorrowedToday
-                            ? "Currently Borrowed"
-                            : "Available"}
-                        </span>
+                    <div className="flex min-w-0 items-start gap-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#171a20] text-[#9ca3af]">
+                        <CategoryIcon
+                          category={tool.category}
+                          className="h-4 w-4"
+                        />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-base font-semibold tracking-[-0.015em] text-[#f5f6f8]">
+                          {tool.name}
+                        </h3>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                          <span className="rounded-md border border-white/[0.08] bg-[#171a20] px-2 py-0.5 font-medium text-[#9ca3af]">
+                            {CATEGORY_LABELS[tool.category]}
+                          </span>
+                          <span className="rounded-md bg-[#171a20] px-2 py-0.5 text-[#9ca3af]">
+                            {CONDITION_LABELS[tool.condition]}
+                          </span>
+                          <span
+                            className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-medium ${
+                              tool.isBorrowedToday
+                                ? "border-amber-500/30 bg-amber-500/12 text-amber-300"
+                                : "border-[#22c55e]/30 bg-[#22c55e]/12 text-[#4ade80]"
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                tool.isBorrowedToday
+                                  ? "bg-amber-400"
+                                  : "bg-[#22c55e]"
+                              }`}
+                            />
+                            {tool.isBorrowedToday
+                              ? "Currently Borrowed"
+                              : "Available"}
+                          </span>
+                        </div>
                       </div>
                     </div>
                     {isAdmin &&
                       (isConfirmingRemove ? (
-                        <div className="flex items-center gap-1">
+                        <div className="flex shrink-0 items-center gap-1.5">
                           <button
                             type="button"
                             disabled={isRemoving}
                             onClick={() =>
                               handleAdminRemove(tool._id, tool.name)
                             }
-                            className="rounded-md bg-rose-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-rose-800 disabled:opacity-50 cursor-pointer"
+                            className="rounded-md bg-rose-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-rose-500 disabled:opacity-50 cursor-pointer"
                           >
                             {isRemoving ? "Removing..." : "Confirm"}
                           </button>
@@ -239,7 +256,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                             type="button"
                             disabled={isRemoving}
                             onClick={() => setConfirmRemoveId(null)}
-                            className="rounded-md border border-[#e2e4e0] px-2 py-1 text-xs text-[#525866] hover:bg-[#f6f6f3] cursor-pointer"
+                            className="rounded-md border border-white/[0.12] px-2 py-1 text-xs text-[#9ca3af] hover:bg-[#171a20] cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -250,7 +267,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                           disabled={busyRemoveId !== null}
                           onClick={() => setConfirmRemoveId(tool._id)}
                           title="Remove listing (Admin)"
-                          className="rounded-lg border border-rose-200 p-1.5 text-rose-700 transition hover:bg-rose-50 disabled:opacity-50 cursor-pointer"
+                          className="shrink-0 rounded-lg border border-rose-500/25 bg-rose-500/10 p-1.5 text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50 cursor-pointer"
                           aria-label={`Remove ${tool.name} as admin`}
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -258,19 +275,19 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                       ))}
                   </div>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#525866]">
+                  <p className="mt-3.5 text-sm leading-relaxed text-[#9ca3af]">
                     {tool.description}
                   </p>
 
-                  <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-[#525866]">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#9ca3af]">
                     <span>
                       Listed by{" "}
-                      <strong className="font-semibold text-[#14171a]">
+                      <strong className="font-semibold text-[#f5f6f8]">
                         {tool.ownerName}
                       </strong>
                     </span>
                     {tool.ownerIsTrusted && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-[#ebf6f2] px-2 py-0.5 font-medium text-[#0b533f]">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/12 px-2 py-0.5 font-medium text-[#4ade80]">
                         <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                         Trusted Lender
                       </span>
@@ -278,13 +295,13 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                   </div>
 
                   {tool.bookedRanges.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[#525866]">
+                    <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-[#9ca3af]">
                       <Calendar className="h-3 w-3" aria-hidden="true" />
                       <span>Booked:</span>
                       {tool.bookedRanges.map((r, i) => (
                         <span
                           key={`${r.startDate}-${r.endDate}-${i}`}
-                          className="rounded bg-[#f6f6f3] px-1.5 py-0.5 font-mono tabular-nums text-[#14171a]"
+                          className="rounded border border-white/[0.08] bg-[#171a20] px-1.5 py-0.5 font-mono tabular-nums text-[#e5e7eb]"
                         >
                           {r.startDate} → {r.endDate}
                         </span>
@@ -293,17 +310,17 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                   )}
                 </div>
 
-                <div className="mt-4 border-t border-[#efefe9] pt-3.5">
+                <div className="mt-4 border-t border-white/[0.08] pt-3.5">
                   {tool.isOwnTool ? (
-                    <span className="text-xs font-medium text-[#8a9099]">
+                    <span className="font-mono text-xs text-[#8b93a2]">
                       Your listing
                     </span>
                   ) : tool.myPendingLoan ? (
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 font-medium text-amber-900">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs">
+                      <span className="font-medium text-amber-300">
                         Request pending
                       </span>
-                      <span className="font-mono tabular-nums text-[#525866]">
+                      <span className="font-mono tabular-nums text-amber-200/85">
                         {tool.myPendingLoan.startDate} →{" "}
                         {tool.myPendingLoan.endDate}
                       </span>
@@ -313,7 +330,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                       type="button"
                       disabled={submitting}
                       onClick={() => openBorrowForm(tool._id)}
-                      className="rounded-lg bg-[#0f6b52] px-3.5 py-2 text-xs font-semibold text-white shadow-2xs transition duration-150 hover:bg-[#0b533f] disabled:opacity-50 cursor-pointer"
+                      className="surface-bevel rounded-lg border border-white/[0.14] bg-[#171a20] px-3.5 py-2 text-xs font-semibold text-[#f5f6f8] transition duration-150 hover:border-[#22c55e] hover:bg-[#22c55e] hover:text-[#03150a] disabled:opacity-50 cursor-pointer"
                     >
                       Request to borrow
                     </button>
@@ -322,8 +339,8 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                       onSubmit={(e) => handleBorrowSubmit(e, tool._id)}
                       className="space-y-3"
                     >
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <label className="block text-xs font-medium text-[#525866]">
+                      <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
+                        <label className="block text-xs font-medium text-[#9ca3af]">
                           Start date
                           <input
                             type="date"
@@ -337,10 +354,10 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                                 setEndDate(next);
                               }
                             }}
-                            className="mt-1 w-full rounded-lg border border-[#cfd3cd] bg-white px-2.5 py-1.5 font-mono text-xs text-[#14171a]"
+                            className="mt-1 w-full rounded-lg border border-white/[0.12] bg-[#0b0c0e] px-2.5 py-1.5 font-mono text-xs text-[#f5f6f8] [color-scheme:dark]"
                           />
                         </label>
-                        <label className="block text-xs font-medium text-[#525866]">
+                        <label className="block text-xs font-medium text-[#9ca3af]">
                           End date
                           <input
                             type="date"
@@ -348,11 +365,11 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                             value={endDate}
                             min={startDate}
                             onChange={(e) => setEndDate(e.target.value)}
-                            className="mt-1 w-full rounded-lg border border-[#cfd3cd] bg-white px-2.5 py-1.5 font-mono text-xs text-[#14171a]"
+                            className="mt-1 w-full rounded-lg border border-white/[0.12] bg-[#0b0c0e] px-2.5 py-1.5 font-mono text-xs text-[#f5f6f8] [color-scheme:dark]"
                           />
                         </label>
                       </div>
-                      <label className="block text-xs font-medium text-[#525866]">
+                      <label className="block text-xs font-medium text-[#9ca3af]">
                         Note (optional)
                         <input
                           type="text"
@@ -360,14 +377,14 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                           value={note}
                           onChange={(e) => setNote(e.target.value)}
                           placeholder="Weekend project, pickup time..."
-                          className="mt-1 w-full rounded-lg border border-[#cfd3cd] bg-white px-2.5 py-1.5 text-xs text-[#14171a]"
+                          className="mt-1 w-full rounded-lg border border-white/[0.12] bg-[#0b0c0e] px-2.5 py-1.5 text-xs text-[#f5f6f8] placeholder:text-[#8b93a2]"
                         />
                       </label>
                       <div className="flex items-center gap-2">
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="rounded-lg bg-[#0f6b52] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0b533f] disabled:opacity-50 cursor-pointer"
+                          className="rounded-lg bg-[#22c55e] px-3.5 py-1.5 text-xs font-semibold text-[#03150a] transition hover:brightness-105 disabled:opacity-50 cursor-pointer"
                         >
                           {submitting ? "Sending..." : "Send request"}
                         </button>
@@ -375,7 +392,7 @@ export function AllToolsTab({ isAdmin }: AllToolsTabProps) {
                           type="button"
                           disabled={submitting}
                           onClick={closeBorrowForm}
-                          className="rounded-lg border border-[#e2e4e0] px-3 py-1.5 text-xs font-medium text-[#525866] hover:bg-[#f6f6f3] disabled:opacity-50 cursor-pointer"
+                          className="rounded-lg border border-white/[0.12] px-3 py-1.5 text-xs font-medium text-[#9ca3af] hover:bg-[#171a20] hover:text-[#f5f6f8] disabled:opacity-50 cursor-pointer"
                         >
                           Cancel
                         </button>

@@ -35,16 +35,16 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
     <div className="space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#14191c]">
+          <h1 className="text-2xl font-semibold tracking-[-0.03em] text-[#f5f6f8]">
             LendLoop Workspace
           </h1>
-          <p className="mt-1 text-sm text-[#525a60]">
+          <p className="mt-1 text-sm text-[#9ca3af]">
             Borrow what you need. Lend what you don&apos;t.
           </p>
         </div>
         {me.isTrustedLender && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f6b52]">
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/12 px-3 py-1 text-xs font-medium text-[#4ade80]">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Trusted Lender
           </span>
         )}
@@ -52,7 +52,7 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
 
       <nav
         aria-label="Workspace views"
-        className="flex flex-wrap gap-6 border-b border-[#d8dbd6]"
+        className="flex flex-wrap gap-1.5 border-b border-white/[0.08] pb-3.5"
       >
         {tabs.map((tab) => {
           const isCurrent = effectiveTab === tab.key;
@@ -62,19 +62,13 @@ export function Dashboard({ me }: { me: CurrentUserProfile }) {
               type="button"
               aria-current={isCurrent ? "page" : undefined}
               onClick={() => setActiveTab(tab.key)}
-              className={`relative pb-3 text-sm font-medium transition-colors duration-150 cursor-pointer ${
+              className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition duration-150 cursor-pointer ${
                 isCurrent
-                  ? "text-[#14191c]"
-                  : "text-[#525a60] hover:text-[#14191c]"
+                  ? "surface-bevel border-white/[0.14] bg-[#171a20] text-[#f5f6f8]"
+                  : "border-transparent text-[#9ca3af] hover:bg-[#111317] hover:text-[#f5f6f8]"
               }`}
             >
               {tab.label}
-              {isCurrent && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-px h-0.5 bg-[#0f6b52]"
-                />
-              )}
             </button>
           );
         })}

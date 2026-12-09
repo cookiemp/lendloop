@@ -1,9 +1,11 @@
 "use client";
 
 import { SignInButton } from "@clerk/nextjs";
-import { ArrowRight, Wrench } from "lucide-react";
+import { ArrowRight, Clock, Lock, ShieldCheck } from "lucide-react";
 import { CATEGORY_LABELS } from "@/lib/format";
 import type { ToolCategory } from "@convex/lib/loanRules";
+import { CategoryIcon, LendLoopMark } from "./LendLoopMark";
+import { WorkflowStageshow } from "./WorkflowStageshow";
 
 export interface PublicToolItem {
   _id: string;
@@ -16,38 +18,40 @@ interface PublicCatalogProps {
   authLoading?: boolean;
 }
 
-export function PublicCatalog({ tools, authLoading = false }: PublicCatalogProps) {
+export function PublicCatalog({
+  tools,
+  authLoading = false,
+}: PublicCatalogProps) {
   return (
-    <div className="min-h-screen bg-[#f7f7f5] text-[#14191c]">
-      {/* Full-bleed dark workshop hero bleeding to y = 0 */}
-      <section className="relative overflow-hidden bg-[#14191c] text-white">
-        <img
-          src="/hero-workshop.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-95 select-none"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111619]/92 via-[#111619]/72 to-transparent"
-        />
-
-        {/* Borderless top navigation */}
-        <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
+    <div className="min-h-screen text-[#f5f6f8]">
+      {/* Sticky Obsidian Glass Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090a0c]/85 backdrop-blur-md">
+        <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#d4a853] text-[#111619]">
-              <Wrench className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span className="text-lg font-bold tracking-[-0.02em] text-white">
+            <LendLoopMark className="h-[22px] w-[22px] text-[#f5f6f8]" />
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#f5f6f8]">
               LendLoop
             </span>
           </div>
+
+          {tools !== undefined && (
+            <div className="surface-bevel hidden items-center gap-2 rounded-full border border-white/[0.08] bg-[#111317] px-3 py-1 text-xs text-[#9ca3af] sm:inline-flex">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.8)]"
+              />
+              <span className="tabular-nums">
+                {tools.length} {tools.length === 1 ? "tool" : "tools"} ready to
+                borrow
+              </span>
+            </div>
+          )}
 
           {authLoading ? (
             <span
               role="status"
               aria-live="polite"
-              className="text-sm text-[#b8c2c8]"
+              className="text-xs font-medium text-[#9ca3af]"
             >
               Checking session...
             </span>
@@ -55,108 +59,177 @@ export function PublicCatalog({ tools, authLoading = false }: PublicCatalogProps
             <SignInButton mode="modal">
               <button
                 type="button"
-                className="text-sm font-medium text-[#e3e8eb] transition-colors duration-150 hover:text-[#d4a853] cursor-pointer"
+                className="surface-bevel inline-flex items-center gap-1.5 rounded-lg border border-white/[0.14] bg-[#171a20] px-3.5 py-1.5 text-xs font-medium text-[#f5f6f8] transition hover:border-white/[0.24] hover:bg-[#1e222a] cursor-pointer"
               >
                 Sign in
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </SignInButton>
           )}
-        </header>
+        </div>
+      </header>
 
-        {/* Monumental Hero Content */}
-        <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-14 sm:px-10 sm:pb-28 sm:pt-20">
-          <div className="max-w-2xl">
-            <h1 className="text-balance text-[clamp(2.75rem,6vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white">
+      <main className="mx-auto max-w-6xl px-6 pb-8 pt-12 sm:px-8 sm:pb-10 sm:pt-14">
+        {/* Asymmetric Dark Precision Split Hero */}
+        <section className="grid items-center gap-12 lg:grid-cols-[1fr_1.18fr] lg:gap-14">
+          <div>
+            <div className="surface-bevel inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#111317] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-[#9ca3af]">
+              Neighborhood Tool Exchange
+            </div>
+
+            <h1 className="mt-6 text-balance text-[clamp(2.35rem,4.6vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.04em] text-[#f5f6f8]">
               Borrow what you need. Lend what you don&apos;t.
             </h1>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-[#c6cfd4]">
-              A neighborhood tool library with private member details and
-              conflict-free date booking.
+
+            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#9ca3af]">
+              Share quality tools with neighbors using instant date-range
+              requests, server-enforced access control, and automated n8n return
+              reminders.
             </p>
-            <div className="mt-9">
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <SignInButton mode="modal">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2.5 rounded-lg bg-[#d4a853] px-6 py-3.5 text-sm font-semibold text-[#111619] shadow-md transition-colors duration-150 hover:bg-[#e1b967] active:scale-[0.99] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#22c55e] px-5 py-3 text-sm font-semibold text-[#03150a] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(34,197,94,0.22)] transition hover:brightness-105 active:scale-[0.99] cursor-pointer"
                 >
                   Sign in to lend or borrow
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </SignInButton>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Architectural Available Tools Index */}
-      <main className="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
-        <section aria-labelledby="available-tools-heading">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#d8dbd6] pb-4">
-            <div>
-              <h2
-                id="available-tools-heading"
-                className="text-xl font-semibold tracking-[-0.02em] text-[#14191c]"
+              <a
+                href="#workflow-preview-heading"
+                className="surface-bevel inline-flex items-center rounded-lg border border-white/[0.08] bg-[#111317] px-4 py-3 text-sm font-medium text-[#9ca3af] transition hover:border-white/[0.16] hover:bg-[#171a20] hover:text-[#f5f6f8]"
               >
-                Available tools
-              </h2>
-              <p className="mt-1 text-sm text-[#525a60]">
-                Public view lists tool name and category only. Sign in to see
-                condition, lender, and book dates.
-              </p>
+                See workflow live
+              </a>
             </div>
-            {tools !== undefined && (
-              <span className="text-sm font-medium tabular-nums text-[#525a60]">
-                {tools.length} {tools.length === 1 ? "tool" : "tools"} ready to
-                borrow
+
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6 text-xs text-[#8b93a2]">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck
+                  className="h-3.5 w-3.5 text-[#9ca3af]"
+                  aria-hidden="true"
+                />
+                HMAC-Signed Webhooks
               </span>
-            )}
+              <span className="inline-flex items-center gap-1.5">
+                <Lock
+                  className="h-3.5 w-3.5 text-[#9ca3af]"
+                  aria-hidden="true"
+                />
+                Privacy-First Catalog
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock
+                  className="h-3.5 w-3.5 text-[#9ca3af]"
+                  aria-hidden="true"
+                />
+                Real-Time Availability
+              </span>
+            </div>
           </div>
 
-          {tools === undefined ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="divide-y divide-[#e4e5e1] border-b border-[#e4e5e1]"
-            >
-              <span className="sr-only">Loading available tools...</span>
-              {[1, 2, 3, 4].map((n) => (
-                <div
-                  key={n}
-                  aria-hidden="true"
-                  className="flex items-center justify-between py-4"
+          {/* Elevated Read-Only Public Catalog Panel */}
+          <section
+            aria-labelledby="available-tools-heading"
+            className="panel-elevated overflow-hidden rounded-2xl border border-white/[0.12] bg-[#111317]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-gradient-to-b from-white/[0.025] to-transparent px-5 py-4">
+              <div>
+                <h2
+                  id="available-tools-heading"
+                  className="text-sm font-semibold tracking-[-0.01em] text-[#f5f6f8]"
                 >
-                  <div className="h-4 w-48 animate-pulse rounded bg-[#e4e5e1]" />
-                  <div className="h-4 w-24 animate-pulse rounded bg-[#e4e5e1]" />
-                </div>
-              ))}
+                  Available tools
+                </h2>
+                <p className="mt-0.5 text-xs text-[#8b93a2]">
+                  Read-only public board · Name &amp; category only
+                </p>
+              </div>
+              {tools !== undefined && (
+                <span className="rounded-md border border-white/[0.08] bg-[#171a20] px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#9ca3af] sm:hidden">
+                  {tools.length} {tools.length === 1 ? "tool" : "tools"}
+                </span>
+              )}
             </div>
-          ) : tools.length === 0 ? (
-            <div className="py-16 text-center">
-              <p className="text-base font-semibold text-[#14191c]">
-                No tools are listed as available right now.
-              </p>
-              <p className="mt-1.5 text-sm text-[#525a60]">
-                Sign in to list the first tool in your community.
-              </p>
+
+            {tools === undefined ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="divide-y divide-white/[0.07]"
+              >
+                <span className="sr-only">Loading available tools...</span>
+                {[1, 2, 3, 4].map((n) => (
+                  <div
+                    key={n}
+                    aria-hidden="true"
+                    className="flex items-center justify-between px-5 py-3.5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="h-7 w-7 animate-pulse rounded-md bg-white/[0.06]" />
+                      <div className="h-3.5 w-40 animate-pulse rounded bg-white/[0.07]" />
+                    </div>
+                    <div className="h-5 w-20 animate-pulse rounded-md bg-white/[0.06]" />
+                  </div>
+                ))}
+              </div>
+            ) : tools.length === 0 ? (
+              <div className="px-6 py-14 text-center">
+                <p className="text-sm font-semibold text-[#f5f6f8]">
+                  No tools are listed as available right now.
+                </p>
+                <p className="mt-1.5 text-xs text-[#9ca3af]">
+                  Sign in to list the first tool in your community.
+                </p>
+              </div>
+            ) : (
+              <ul className="divide-y divide-white/[0.07]">
+                {tools.map((tool) => (
+                  <li
+                    key={tool._id}
+                    className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3.5 transition-colors hover:bg-white/[0.025] sm:grid sm:grid-cols-[1fr_auto_auto]"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#171a20] text-[#9ca3af]">
+                        <CategoryIcon
+                          category={tool.category}
+                          className="h-3.5 w-3.5"
+                        />
+                      </span>
+                      <span className="truncate text-sm font-medium text-[#f5f6f8]">
+                        {tool.name}
+                      </span>
+                    </div>
+                    <span className="shrink-0 rounded-md border border-white/[0.08] bg-[#171a20] px-2.5 py-0.5 text-[11.5px] text-[#9ca3af]">
+                      {CATEGORY_LABELS[tool.category]}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-[#4ade80]">
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full bg-[#22c55e]"
+                      />
+                      Available
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-black/25 px-5 py-3 text-[11.5px] text-[#8b93a2]">
+              <span>
+                Owner identities &amp; borrowing history stay hidden until sign
+                in.
+              </span>
+              <span className="font-mono text-[10.5px]">tools:listPublic</span>
             </div>
-          ) : (
-            <ul className="divide-y divide-[#e4e5e1] border-b border-[#e4e5e1]">
-              {tools.map((tool) => (
-                <li
-                  key={tool._id}
-                  className="flex items-center justify-between gap-6 py-4 transition-colors duration-150 hover:bg-white/70 sm:px-2"
-                >
-                  <span className="text-base font-medium text-[#14191c]">
-                    {tool.name}
-                  </span>
-                  <span className="shrink-0 text-sm text-[#525a60]">
-                    {CATEGORY_LABELS[tool.category]}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+          </section>
         </section>
+
+        {/* Choreographed Stageshow Workflow Preview */}
+        <WorkflowStageshow />
       </main>
     </div>
   );
